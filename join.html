@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Papa Tripp calls you. Nobody Quits</title>
+<meta name="description" content="Your code is inside. Don't try it.">
+<meta property="og:title" content="Papa Tripp calls you"><meta property="og:description" content="Your code is inside. Don't try it."><meta property="og:type" content="website"><meta property="og:site_name" content="Nobody Quits">
+<meta property="og:image" content="https://jeklon.github.io/nq-preview/join.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A huge purple mushroom with one green eye above a bathtub"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face { font-family: Marker; src: url(marker.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Marker; src: url(marker-uk.woff2) format('woff2'); font-display: swap; unicode-range: U+0301,U+0400-045F,U+0490-0491; }
+* { box-sizing: border-box; margin: 0; }
+body { background: #10140c; color: #17180f; font: 1.125rem/1.4 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; min-height: 100vh; min-height: 100dvh; display: grid; justify-items: center; align-content: start; -webkit-text-size-adjust: 100%; }
+.art { display: block; width: 100%; height: auto; max-width: 34rem; aspect-ratio: 1200 / 630; object-fit: cover; }
+main { width: 100%; max-width: 34rem; background: #efe9d2; padding: 2.4rem 1.25rem 2.2rem; margin-top: -1.4rem; position: relative; display: grid; gap: 1.1rem; text-align: center; clip-path: polygon(0 .6rem, 12% 0, 29% .6rem, 47% .1rem, 69% .65rem, 87% 0, 100% .5rem, 100% 100%, 0 100%); }
+h1, .code, .go { font-family: Marker, 'Marker Felt', cursive; font-weight: 400; line-height: 1.12; }
+h1 { font-size: clamp(1.7rem, 8vw, 2.4rem); text-wrap: balance; }
+button, .go { color: inherit; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.code { width: 100%; background: #e4d19c; border: 3px solid #17180f; padding: 1.1rem .5rem 0; rotate: -1deg; box-shadow: 0 5px 0 #17180f; display: grid; gap: .8rem; }
+.code:active { translate: 0 4px; box-shadow: 0 1px 0 #17180f; }
+.code b { font-weight: 400; font-size: clamp(2.1rem, 11.5vw, 3.3rem); line-height: 1; letter-spacing: .03em; white-space: nowrap; -webkit-user-select: text; user-select: text; }
+.code span { background: #a9cf5a; margin: 0 -.5rem; padding: .8rem .5rem .7rem; border-top: 3px solid #17180f; font-size: 1.5rem; }
+.code.done span { background: #17180f; color: #a9cf5a; }
+.go { display: block; background: #17180f; color: #efe9d2 !important; text-decoration: none; padding: 1rem 1rem .9rem; font-size: 1.35rem; rotate: .5deg; }
+ol { text-align: left; padding-left: 1.4rem; display: grid; gap: .35rem; } .fine { font-size: .95rem; opacity: .75; }
+button:focus-visible, a:focus-visible { outline: 4px solid #9c2a1d; outline-offset: 3px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<img class="art" src="join.jpg" alt="A huge purple mushroom with one green eye above a bathtub" width="1200" height="630">
+<main>
+<h1 data-uk="Папа Тріпп кличе тебе">Papa Tripp calls you</h1>
+<button class="code" id="copy" type="button" hidden><b id="code"></b><span id="say" aria-live="polite">Copy the code</span></button>
+<ol id="how" hidden>
+<li data-uk="Скопіюй код.">Copy the code.</li>
+<li data-uk="Постав гру на iPhone і відкрий її.">Get the game on your iPhone and open it.</li>
+<li data-uk="Натисни «Маю код запрошення», потім «Вставити код».">Tap “I have a code”, then “Paste the code”.</li>
+</ol>
+<a class="go" id="go" href="https://apps.apple.com/app/id6853109875" data-uk="Nobody Quits в App Store">Nobody Quits on the App Store</a>
+<p class="fine" data-uk="Сатирична гра про грибну секту. Для дорослих. Навіть не пробуй.">A satirical game about a mushroom cult. For adults. Don't try it.</p>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, uk = /^uk/i.test(navigator.language || ''), t = function (en, u) { return uk ? u : en; };
+  if (uk) { document.documentElement.lang = 'uk'; document.querySelectorAll('[data-uk]').forEach(function (e) { e.textContent = e.dataset.uk; }); $('say').textContent = 'Скопіювати код'; }
+  // the copy next to the web version of the game: there is nothing in the App Store yet
+  if (/\/nq-preview\//.test(location.pathname)) { $('go').href = './'; $('go').textContent = t('Open the game', 'Відкрити гру'); }
+  // the code stands after #, so it is never sent to any server
+  var show = function () {
+    var m = /^#([2-9A-HJKMNP-Z]{4})-?([2-9A-HJKMNP-Z]{4})$/i.exec(location.hash), has = !!m;
+    $('copy').hidden = $('how').hidden = !has;
+    if (has) $('code').textContent = (m[1] + '-' + m[2]).toUpperCase();
+  };
+  var old = function (text) {
+    var a = document.createElement('textarea'); a.value = text; a.readOnly = true; a.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px'; document.body.appendChild(a); a.select(); a.setSelectionRange(0, 99);
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) { } a.remove(); return ok;
+  };
+  var timer, said = function (ok) {
+    $('copy').classList.toggle('done', ok); $('say').textContent = ok ? t('Copied', 'Скопійовано') : t('Hold the code to copy it', 'Затисни код, щоб скопіювати');
+    clearTimeout(timer); timer = setTimeout(function () { $('copy').classList.remove('done'); $('say').textContent = t('Copy the code', 'Скопіювати код'); }, 2600);
+  };
+  $('copy').addEventListener('click', function () {
+    var text = $('code').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { said(true); }, function () { said(old(text)); }); else said(old(text));
+  });
+  addEventListener('hashchange', show); show();
+})();
+</script>
+</body>
+</html>
